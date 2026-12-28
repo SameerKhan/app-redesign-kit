@@ -21,7 +21,7 @@ Then try this one first:
 /app-redesign demo
 ```
 
-It opens the toy shop on your computer, takes the "before" pictures, finds three places where the browser draws the wrong font, and lets a judge score the orders page. It's about five minutes, and a bit longer the first time, because it asks to install [Playwright](https://playwright.dev) (that's what takes the pictures).
+It opens the toy shop on your computer, takes the "before" pictures, finds three places where the browser draws the wrong font, and lets a judge score the orders page. It's about five minutes, and a bit longer the first time, because it asks to install [Playwright](https://playwright.dev) (that's what takes the pictures). Playwright and its browser take about 650 MB, all inside the demo folder, so you can delete the folder when you're done.
 
 When you're ready for your own app, open Claude Code in its folder and type `/app-redesign`.
 
