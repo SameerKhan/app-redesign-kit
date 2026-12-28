@@ -1,0 +1,34 @@
+{
+ "orders": [
+  {
+   "id": "1047",
+   "customer": "Tomas Lindqvist",
+   "items": "1 x Marble run",
+   "total": 38.0,
+   "date": "24 Nov",
+   "state": "failed",
+   "code": "ERR_PAY_07"
+  },
+  {
+   "id": "1044",
+   "customer": "Ravi Menon",
+   "items": "1 x Spinning top",
+   "total": 9.5,
+   "date": "22 Nov",
+   "state": "sent",
+   "code": "SHIPD"
+  }
+ ],
+ "customers": [
+  {
+   "name": "Tomas Lindqvist",
+   "town": "Lindholm",
+   "orders": 1
+  },
+  {
+   "name": "Ravi Menon",
+   "town": "Millford",
+   "orders": 2
+  }
+ ]
+}

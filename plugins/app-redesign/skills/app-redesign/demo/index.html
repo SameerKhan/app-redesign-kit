@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders - Tin Whistle Toys</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="orders">
+<header class="bar"></header>
+<main>
+  <h1>Orders Management</h1>
+  <p class="lead">Welcome to the orders management page. On this page you can manage all of the orders of your shop. Orders are shown below in a list.</p>
+  <div class="tip"><b>Tip:</b> You can use the filter buttons below to filter the list of orders. Click on a filter button to filter the orders by that filter.</div>
+  <div class="filters" role="group" aria-label="Filters">
+    <button class="b green" data-filter="all">Show All Orders</button>
+    <button class="b blue" data-filter="new">Show New Orders</button>
+    <button class="b orange" data-filter="failed">Show Failed Orders</button>
+    <button class="b purple" data-filter="sent">Show Sent Orders</button>
+    <button class="b red" data-filter="cancelled">Show Cancelled Orders</button>
+  </div>
+  <section id="list"></section>
+</main>
+<aside class="panel" id="panel" hidden aria-label="Order details"></aside>
+<div class="shade" id="ask" hidden>
+  <div class="popup" role="alertdialog" aria-labelledby="ask-title">
+    <h2 id="ask-title">Are you sure?</h2>
+    <p>Do you want to cancel?</p>
+    <button class="b grey" id="ask-no">Cancel</button>
+    <button class="b grey" id="ask-yes">OK</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

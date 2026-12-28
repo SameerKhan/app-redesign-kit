@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings - Tin Whistle Toys</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="settings">
+<header class="bar"></header>
+<main>
+  <h1>Settings / Configuration</h1>
+  <p class="lead">Here you can configure the configuration options of your shop.</p>
+  <form id="settings">
+    <label for="name">SHOP NAME</label>
+    <input id="name" name="name" placeholder="Enter shop name here">
+    <small>Enter the name of your shop in the field above.</small>
+    <label for="mail">Notification address</label>
+    <input id="mail" name="mail" placeholder="Address">
+    <small>The address for notifications.</small>
+    <label class="tick"><input type="checkbox" name="hide"> Hide finished orders from the orders list</label>
+    <label class="tick"><input type="checkbox" name="wrap"> Offer gift wrapping</label>
+    <div class="row">
+      <button type="reset" class="b red">Reset</button>
+      <button type="submit" class="b green">Submit</button>
+    </div>
+    <p id="saved" hidden>Operation completed successfully.</p>
+  </form>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

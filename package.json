@@ -1,0 +1,16 @@
+{
+  "name": "app-redesign-kit",
+  "private": true,
+  "description": "Only for this repo's own tests. You don't need it to use the plugin.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "bash scripts/check.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

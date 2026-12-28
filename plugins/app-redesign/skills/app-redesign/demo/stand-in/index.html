@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Not a real product. For your own app, use pictures of real products you admire. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stand-in</title>
+<style>
+@font-face { font-family: "Inter"; font-weight: 400; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+:root { --accent: #1f6f5c; --soft: #e7f1ee; --line: #e6e8e7; --muted: #5d6663; }
+:root[data-v="2"] { --accent: #4b45b8; --soft: #ecebfa; --line: #e7e7ee; --muted: #62626f; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/20px "Inter", sans-serif; color: #17201d; background: #fff; display: grid; grid-template-columns: 216px 1fr; min-height: 100vh; }
+button, input { font: inherit; color: inherit; }
+nav { background: #f7f8f8; border-right: 1px solid var(--line); padding: 20px 12px; }
+nav b { display: block; padding: 0 12px 20px; font-size: 16px; }
+nav a { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; }
+nav a.on { background: var(--soft); color: var(--accent); font-weight: 600; }
+main { padding: 28px 36px; }
+.top { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+h1 { font-size: 24px; line-height: 32px; margin: 0 auto 0 0; }
+.top input { border: 1px solid #c9cfcd; border-radius: 8px; padding: 8px 12px; width: 220px; }
+.main { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font-weight: 600; }
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.tabs span { padding: 10px 0; color: var(--muted); }
+.tabs .on { color: var(--accent); font-weight: 600; box-shadow: inset 0 -2px var(--accent); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 400; color: var(--muted); font-size: 13px; padding: 10px 0; }
+td { padding: 13px 16px 13px 0; border-top: 1px solid var(--line); }
+td:first-child, .n { font-variant-numeric: tabular-nums; }
+.n { text-align: right; padding-right: 0; }
+.tag { display: inline-block; border-radius: 99px; padding: 1px 10px; font-size: 13px; background: #eef0ef; color: #46504d; }
+.tag.bad { background: #fdecea; color: #a02318; }
+.tag.ok { background: var(--soft); color: var(--accent); }
+@media (max-width: 700px) { body { display: block; } nav { display: none; } main { padding: 20px 16px; } .top { flex-wrap: wrap; } .hide { display: none; } }
+</style>
+</head>
+<body>
+<nav><b id="brand"></b><div id="links"></div></nav>
+<main>
+  <div class="top"><h1 id="title"></h1><input aria-label="Search" placeholder="Search"><button class="main" id="main"></button></div>
+  <div class="tabs" id="tabs"></div>
+  <table><thead id="head"></thead><tbody id="rows"></tbody></table>
+</main>
+<script>
+const v = new URLSearchParams(location.search).get('v') === '2' ? '2' : '1';
+document.documentElement.dataset.v = v;
+const set = v === '1' ? {
+  brand: 'Northfold', links: ['Home', 'Bookings', 'Guests', 'Rooms', 'Reports'], on: 1, title: 'Bookings', main: 'New booking',
+  tabs: ['All', 'Arriving 4', 'Payment due 2', 'Past'], head: ['Booking', 'Guest', 'Stay', 'Status', 'Total'],
+  rows: [['B-311', 'Elena Marchetti', '2 to 5 Dec, garden room', 'Payment due', '$420'], ['B-310', 'Jonas Weber', '2 to 3 Dec, single', 'Confirmed', '$95'], ['B-309', 'The Castellanos family', '1 to 8 Dec, two doubles', 'Confirmed', '$1,960'], ['B-308', 'Amara Nwosu', '1 to 2 Dec, double', 'Card declined', '$140'], ['B-307', 'Peter Novak', '30 Nov to 4 Dec, single', 'Confirmed', '$380'], ['B-306', 'Sofia Lund', '29 Nov to 1 Dec, double', 'Left', '$280'], ['B-305', 'Hugo Martins', '28 to 30 Nov, garden room', 'Left', '$310'], ['B-304', 'Mei Tanaka', '27 to 30 Nov, double', 'Left', '$420'], ['B-303', 'Daniel Osei', '27 to 28 Nov, single', 'Left', '$95']],
+} : {
+  brand: 'Ledgerly', links: ['Overview', 'Invoices', 'Clients', 'Expenses', 'Taxes'], on: 1, title: 'Invoices', main: 'New invoice',
+  tabs: ['All', 'Unpaid 3', 'Overdue 1', 'Paid'], head: ['Invoice', 'Client', 'For', 'Status', 'Amount'],
+  rows: [['0092', 'Harbour Dental', 'Website care, November', 'Sent', '$600'], ['0091', 'Birch and Sons', 'Logo and signs', 'Overdue 6 days', '$2,350'], ['0090', 'Studio Aurelia', 'Photo editing', 'Paid', '$480'], ['0089', 'Greta Holm', 'Menu design', 'Sent', '$325'], ['0088', 'Mountain Rescue Fund', 'Yearly report, 48 pages', 'Paid', '$3,900'], ['0087', 'Harbour Dental', 'Website care, October', 'Paid', '$600'], ['0086', 'Casa Verde', 'Opening hours sign', 'Paid', '$110'], ['0085', 'Felix Brandt', 'Business cards', 'Paid', '$90'], ['0084', 'Birch and Sons', 'Van lettering', 'Paid', '$1,240']],
+};
+const add = (to, tag, text, cls) => { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; to.append(n); return n; };
+const at = (id) => document.getElementById(id);
+at('brand').textContent = set.brand; at('title').textContent = set.title; at('main').textContent = set.main;
+set.links.forEach((t, i) => add(at('links'), 'a', t, i === set.on ? 'on' : ''));
+set.tabs.forEach((t, i) => add(at('tabs'), 'span', t, i === 0 ? 'on' : ''));
+const head = document.createElement('tr'); at('head').append(head);
+set.head.forEach((t, i) => add(head, 'th', t, i === 4 ? 'n' : i === 2 ? 'hide' : ''));
+for (const row of set.rows) {
+  const tr = document.createElement('tr'); at('rows').append(tr);
+  row.forEach((t, i) => {
+    const td = add(tr, 'td', i === 3 ? '' : t, i === 4 ? 'n' : i === 2 ? 'hide' : '');
+    if (i === 3) add(td, 'span', t, 'tag' + (/declined|Overdue|due/.test(t) ? ' bad' : /Confirmed|Paid/.test(t) ? ' ok' : ''));
+  });
+}
+</script>
+</body>
+</html>

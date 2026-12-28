@@ -1,0 +1,8 @@
+{
+  "base": "http://localhost:4173",
+  "sizes": { "desktop": [1440, 900] },
+  "states": [
+    { "name": "reference", "path": "/stand-in/?v=1", "expect": "Bookings" },
+    { "name": "hidden", "path": "/stand-in/?v=2", "expect": "Invoices" }
+  ]
+}

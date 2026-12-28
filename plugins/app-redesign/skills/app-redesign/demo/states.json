@@ -1,0 +1,16 @@
+{
+  "base": "http://localhost:4173",
+  "sizes": { "desktop": [1440, 900], "phone": [390, 844] },
+  "looks": { "new": { "query": "look=new" } },
+  "states": [
+    { "name": "orders-full", "path": "/index.html", "expect": "1048" },
+    { "name": "orders-details", "path": "/index.html", "steps": [{ "click": "text=View Order Details" }], "expect": "Order Details" },
+    { "name": "orders-cancel-question", "path": "/index.html", "steps": [{ "click": "text=View Order Details" }, { "click": "#panel .red" }], "expect": "Are you sure?" },
+    { "name": "orders-small-failed", "path": "/index.html?account=small", "expect": "Tomas Lindqvist" },
+    { "name": "orders-empty", "path": "/index.html?account=empty", "expect": "No data." },
+    { "name": "orders-loading", "path": "/index.html", "slow": 4000 },
+    { "name": "customers-full", "path": "/customers.html", "expect": "Ada Brightwater" },
+    { "name": "customers-empty", "path": "/customers.html?account=empty", "expect": "No data." },
+    { "name": "settings-saved", "path": "/settings.html", "steps": [{ "fill": ["#name", "Tin Whistle Toys"] }, { "click": "text=Submit" }], "expect": "successfully" }
+  ]
+}
