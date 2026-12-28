@@ -4,7 +4,7 @@
 
 You show Claude Code your app or your website, and it helps you redesign it one screen at a time, with before and after pictures, and a score from judges who don't know which screen is yours.
 
-(The toy shop is made up, and it comes with the kit. I asked for an ugly one!)
+(The toy shop is made up. It comes with the kit, and it's ugly on purpose!)
 
 ## Install
 
@@ -29,9 +29,9 @@ When you're ready for your own app, open Claude Code in its folder and type `/ap
 
 On 23 December 2026, at 7:42 in the morning, I asked Claude Code to open every feature of the [Social Champ](https://www.socialchamp.com) app, take screenshots, fix what looks bad, and keep doing that in a loop, so I could see it in the morning, all done and all fixed. (Don't ask me which morning I meant!)
 
-Five days and about 300 messages later we were still working on it, and I had learned a lot about what to ask for. The judges gave our 85 most used new screens 8.1 out of 10, and I was happy, until I found out that they had only compared them with our own older screens. Beside today's best products, the same screens got 6.8!
+Five days and about 300 messages later we were still working on it. The AI judges had given our 85 most used new screens 8.1 out of 10, and I assumed that was right, until I found out that they had only compared them with our own older screens. Beside today's best products, the same screens got 6.8!
 
-So this kit has the order I'd follow now, and the mistakes are already in it, you don't have to make them again.
+So this kit has the order I'd follow now, and our mistakes are written in it, so you don't have to make them again.
 
 | Before | After |
 |---|---|
@@ -67,19 +67,15 @@ The first new version got 7.5 and 7, so Claude fixed what the judges complained 
 
 ```mermaid
 flowchart TD
-  A[List the screens from the code] --> B[Take the before pictures]
-  B --> C[Study products you like]
-  C --> D{You say yes}
-  D --> E[Build one screen, switched off for customers]
-  E --> F{You look at it}
-  F --> G[Two judges score it]
-  G -->|under 8| E
-  G -->|8 or more| H[Check the fonts and use it like a customer]
-  H --> I[Another AI reads the code, your team tries it]
-  I --> J{You switch it on}
+  A(List the screens and take the before pictures) --> B(Study products you like)
+  B -->|you say yes| C(Build one screen, switched off for customers)
+  C -->|you look at it| D(Two judges score it)
+  D -->|under 8| C
+  D -->|8 or more| E(Check the fonts, use it like a customer, let your team try it)
+  E -->|you say yes| F(Switch it on)
 ```
 
-It starts small on purpose: one evening, the three screens that people use the most. It keeps notes in a folder called `redesign`, so you can close everything, sleep (please do, I didn't sleep much that week), and go on tomorrow.
+It starts small on purpose: one evening, the three screens that people use the most. It keeps notes in a folder called `redesign`, so you can close everything, sleep (please do, I slept very little that week), and go on tomorrow.
 
 ## Which command do I want?
 
@@ -87,21 +83,17 @@ It starts small on purpose: one evening, the three screens that people use the m
 |---|---|
 | Let's do the whole thing | `/app-redesign` |
 | What screens do we even have? | `/app-redesign list` |
-| I want pictures of how it looks today | `/app-redesign before` |
 | What do the good ones do better than us? | `/app-redesign study checkout` |
-| Build the new version of this screen | `/app-redesign build checkout` |
 | Is it good, or do I only think so? | `/app-redesign judge checkout` |
 | Why does this page look a little different? | `/app-redesign fonts` |
 | It looks nice, but does it work? | `/app-redesign use` |
-| Somebody else should read this code | `/app-redesign review` |
-| My team found something | `/app-redesign report` |
 | Where were we? | `/app-redesign status` |
 
-You can also say it in your own words. If the short name is taken by something else you installed, use `/app-redesign:app-redesign`. [What each command does](docs/commands.md)
+You can also say it in your own words. There are a few more, like `before`, `build` and `review`, and [this page explains all of them](docs/commands.md). (If the short name doesn't work, type `/app-redesign:app-redesign`.)
 
 ## What it can't do
 
-It can't tell you if your customers will like the new design. The scores tell you what to work on first, and your customers will tell you the rest. It also can't look at your screens for you. In our case a person found the wrong font and the silly words under the icons, after all those judges!
+It can't tell you if your customers will like the new design. The scores tell you what to work on first, and your customers will tell you the rest. It also can't look at your screens for you. In our case a person found the wrong font and the extra words under the icons, after all those judges!
 
 And it's not a button you press before you go to bed. It stops and asks you what's already decided, which plan you like, and if the new screen may go on.
 

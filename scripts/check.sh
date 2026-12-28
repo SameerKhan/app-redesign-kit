@@ -25,12 +25,13 @@ sed -n 's/^description: //p' "$SKILL/SKILL.md" | node -e 'const d = JSON.parse(r
   || err "SKILL.md description must be one double-quoted line of at most 1024 characters"
 [ "$(wc -l < "$SKILL/SKILL.md")" -le 130 ] || err "SKILL.md is over 130 lines, move something to references/"
 
-# 4. Every part in the skill's hint has a section and a place in the docs.
+# 4. Every part in the skill's hint has a section and is explained in the docs.
 for part in $(sed -n 's/^argument-hint: "\[\(.*\)\] \[screen\]"$/\1/p' "$SKILL/SKILL.md" | tr -d '|'); do
   [ "$part" = status ] || grep -q "^## $part\$" "$SKILL/references/steps.md" || err "steps.md has no section for $part"
   grep -q "\`$part\`" docs/commands.md || err "docs/commands.md does not explain $part"
-  grep -q "/app-redesign $part" README.md || err "README does not show $part"
 done
+
+grep -q '/app-redesign demo' README.md || err "README does not show the demo"
 
 # 5. Files that the skill and the docs name exist.
 for ref in $(grep -ohE '(references|templates|scripts)/[A-Za-z0-9_.-]+\.(md|mjs)' "$SKILL/SKILL.md" "$SKILL"/references/*.md | sort -u); do
