@@ -1,0 +1,17 @@
+{
+  "name": "app-redesign-kit",
+  "description": "A skill for redesigning an app or a website with Claude Code, one screen at a time, with before and after pictures and blind judges.",
+  "owner": {
+    "name": "Sameer Ahmed Khan"
+  },
+  "plugins": [
+    {
+      "name": "app-redesign",
+      "displayName": "App Redesign",
+      "source": "./plugins/app-redesign",
+      "description": "Redesign an app or a website screen by screen with /app-redesign: list the screens from the code, take before pictures, study the best products, build one screen behind a switch, score it with blind judges beside real products, measure the fonts the browser really draws, and use it like a customer.",
+      "category": "design",
+      "keywords": ["redesign", "ui-design", "design-review", "before-and-after", "screenshots", "playwright", "fonts", "ux"]
+    }
+  ]
+}

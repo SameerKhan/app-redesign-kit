@@ -1,0 +1,13 @@
+{
+  "name": "app-redesign",
+  "displayName": "App Redesign",
+  "description": "Redesign an app or a website screen by screen with /app-redesign: list the screens from the code, take before pictures, study the best products, build one screen behind a switch, score it with blind judges beside real products, measure the fonts the browser really draws, and use it like a customer. Small by default: one evening, three screens. A person decides what good means and what goes live.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Sameer Ahmed Khan"
+  },
+  "homepage": "https://www.sameerahmedkhan.com/ai-app-redesign-kit/",
+  "repository": "https://github.com/SameerKhan/app-redesign-kit",
+  "license": "MIT",
+  "keywords": ["redesign", "ui-design", "design-review", "before-and-after", "screenshots", "playwright", "fonts", "ux"]
+}
